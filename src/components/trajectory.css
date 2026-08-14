@@ -1,0 +1,257 @@
+.traj {
+  position: relative;
+  background: var(--midnight);
+  color: var(--paper);
+  overflow: hidden;
+}
+
+.traj__pin {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  gap: clamp(1.5rem, 4vh, 3rem);
+  padding-block: clamp(4rem, 10vh, 7rem);
+}
+
+@media (min-width: 62rem) {
+  .traj__pin {
+    height: 100svh;
+    padding-block: clamp(5rem, 12vh, 8rem) clamp(2rem, 5vh, 3rem);
+  }
+}
+
+.traj__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1.5rem;
+  flex-wrap: wrap;
+}
+
+.traj__title {
+  max-width: 16ch;
+  margin-top: 0.9rem;
+  font-family: var(--display);
+  font-weight: 700;
+  font-variation-settings: "wdth" 110;
+  font-size: clamp(1.75rem, 3.4vw, 3.25rem);
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  text-transform: uppercase;
+}
+
+.traj__title em {
+  font-style: normal;
+  color: transparent;
+  -webkit-text-stroke: 1px var(--signal);
+}
+
+/* Year reel */
+.traj__year {
+  display: flex;
+  font-family: var(--display);
+  font-weight: 700;
+  font-variation-settings: "wdth" 84;
+  font-size: clamp(2.75rem, 6vw, 5.5rem);
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--signal);
+  font-variant-numeric: tabular-nums;
+}
+
+.reel {
+  display: block;
+  height: 1em;
+  overflow: hidden;
+}
+
+.reel__col {
+  display: block;
+  will-change: transform;
+}
+
+.reel__d {
+  display: block;
+  height: 1em;
+  line-height: 1;
+}
+
+/* Track */
+.traj__viewport {
+  overflow: hidden;
+}
+
+.traj__track {
+  display: flex;
+  gap: clamp(1rem, 2.5vw, 2.5rem);
+  padding-inline: var(--gut);
+  width: max-content;
+}
+
+@media (max-width: 61.99rem) {
+  .traj__track {
+    flex-direction: column;
+    width: 100%;
+    gap: 1rem;
+  }
+}
+
+.traj__panel {
+  display: flex;
+  flex-direction: column;
+  gap: 0.85rem;
+  width: min(86vw, 34rem);
+  padding: clamp(1.5rem, 2.5vw, 2.25rem);
+  background: var(--midnight-2);
+  border: 1px solid var(--rule);
+  border-top: 2px solid var(--rule-strong);
+  opacity: 0.55;
+  transition:
+    opacity 0.5s var(--ease-out),
+    border-color 0.5s var(--ease-out),
+    transform 0.5s var(--ease-out);
+}
+
+.traj__panel.is-active {
+  opacity: 1;
+  border-top-color: var(--signal);
+}
+
+@media (max-width: 61.99rem) {
+  .traj__panel {
+    width: 100%;
+    opacity: 1;
+  }
+}
+
+.traj__panel-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.traj__panel-year {
+  color: var(--signal);
+}
+
+.traj__headline {
+  font-family: var(--display);
+  font-weight: 600;
+  font-variation-settings: "wdth" 104;
+  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
+  line-height: 1.02;
+  letter-spacing: -0.02em;
+}
+
+.traj__role {
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  color: var(--paper);
+}
+
+.traj__role span {
+  color: var(--signal);
+  padding-inline: 0.25rem;
+}
+
+.traj__body {
+  font-size: 0.875rem;
+  line-height: 1.6;
+  color: var(--muted);
+}
+
+.traj__tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding-top: 0.75rem;
+}
+
+.traj__tags li {
+  padding: 0.3rem 0.6rem;
+  border: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--paper);
+}
+
+/* Rail */
+.traj__rail {
+  display: none;
+  gap: 2rem;
+  padding-top: 1.25rem;
+  border-top: 1px solid var(--rule);
+  font-family: var(--mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.16em;
+  color: var(--muted);
+}
+
+@media (min-width: 62rem) {
+  .traj__rail {
+    display: flex;
+  }
+}
+
+.traj__tick {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  transition: color 0.4s ease;
+}
+
+.traj__tick i {
+  width: 0.4rem;
+  height: 0.4rem;
+  background: currentColor;
+  transform: rotate(45deg);
+  transition: background 0.4s ease;
+}
+
+.traj__tick.is-on {
+  color: var(--paper);
+}
+
+.traj__tick.is-on i {
+  background: var(--signal);
+}
+
+/* Without motion there is no horizontal scrub to reveal panels 3 and 4,
+   so the track becomes a plain wrapped grid. Must stay last in the file to
+   win over the min-width rules above. */
+@media (prefers-reduced-motion: reduce) {
+  .traj__pin {
+    height: auto;
+  }
+
+  .traj__viewport {
+    overflow: visible;
+  }
+
+  .traj__track {
+    flex-wrap: wrap;
+    width: 100%;
+  }
+
+  .traj__panel {
+    flex: 1 1 26rem;
+    width: auto;
+    opacity: 1;
+  }
+
+  .traj__rail,
+  .traj__year {
+    display: none;
+  }
+}

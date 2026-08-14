@@ -1,0 +1,112 @@
+.fan {
+  background:
+    linear-gradient(to bottom, rgba(125, 140, 255, 0.06), transparent 30%),
+    var(--midnight-2);
+  border-top: 1px solid var(--rule);
+}
+
+.fan__lede {
+  display: grid;
+  gap: 1.5rem;
+  justify-items: start;
+}
+
+.fan__lede strong {
+  color: var(--paper);
+  font-weight: 600;
+}
+
+.fan__facts {
+  display: grid;
+  gap: 0.5rem;
+  width: 100%;
+  max-width: 26rem;
+  font-family: var(--mono);
+  font-size: var(--t-xs);
+  color: var(--paper);
+}
+
+.fan__facts li {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-bottom: 0.5rem;
+  border-bottom: 1px solid var(--rule);
+}
+
+.fan__facts span {
+  color: var(--muted);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  font-size: var(--t-micro);
+}
+
+.fan__diagram {
+  margin-top: clamp(1rem, 4vw, 2.5rem);
+  padding: clamp(1rem, 3vw, 2rem) 0;
+}
+
+.fan__diagram svg {
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.fan__path {
+  fill: none;
+  stroke: var(--wire);
+  stroke-width: 1.25;
+  opacity: 0.85;
+}
+
+.fan__node {
+  fill: var(--signal);
+  opacity: 0;
+}
+
+.fan__row-text {
+  opacity: 0;
+}
+
+.fan__row-name {
+  fill: var(--paper);
+  font-family: var(--display);
+  font-size: 19px;
+  font-weight: 600;
+  font-variation-settings: "wdth" 106;
+}
+
+.fan__row-fmt {
+  fill: var(--muted);
+  font-family: var(--mono);
+  font-size: 11.5px;
+  letter-spacing: 0.06em;
+}
+
+.fan__source rect {
+  fill: none;
+  stroke: var(--signal);
+  stroke-width: 1.25;
+}
+
+.fan__source-text {
+  fill: var(--paper);
+  font-family: var(--mono);
+  font-size: 17px;
+}
+
+.fan__source-prompt {
+  fill: var(--signal);
+}
+
+.fan__diagram.is-narrow .fan__row-name {
+  font-size: 23px;
+}
+
+.fan__diagram.is-narrow .fan__row-fmt {
+  font-size: 13px;
+}
+
+.fan__diagram.is-narrow .fan__source-text {
+  font-size: 19px;
+}

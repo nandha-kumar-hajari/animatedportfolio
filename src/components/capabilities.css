@@ -1,0 +1,122 @@
+.cap__shell {
+  display: grid;
+  gap: clamp(2rem, 5vw, 4rem);
+}
+
+@media (min-width: 62rem) {
+  .cap__shell {
+    grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr);
+    align-items: start;
+  }
+
+  .cap__aside {
+    position: sticky;
+    top: clamp(6rem, 18vh, 10rem);
+  }
+}
+
+.cap__aside .section-lede {
+  margin-top: 1.25rem;
+}
+
+.cap__list {
+  border-top: 1px solid var(--rule);
+}
+
+.cap__item {
+  display: grid;
+  grid-template-columns: 2.75rem minmax(0, 1fr);
+  gap: 0.35rem 1rem;
+  padding: clamp(1.25rem, 2.4vw, 1.9rem) 0;
+  border-bottom: 1px solid var(--rule);
+  transition: padding-left 0.5s var(--ease-out);
+}
+
+.cap__item:hover {
+  padding-left: 0.6rem;
+}
+
+.cap__index {
+  font-family: var(--mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.16em;
+  color: var(--signal);
+  padding-top: 0.45rem;
+}
+
+.cap__k {
+  font-family: var(--display);
+  font-weight: 600;
+  font-variation-settings: "wdth" 106;
+  font-size: clamp(1.35rem, 2.6vw, 2rem);
+  line-height: 1.05;
+  letter-spacing: -0.025em;
+}
+
+.cap__v {
+  grid-column: 2;
+  max-width: 56ch;
+  font-size: var(--t-sm);
+  line-height: 1.65;
+  color: var(--muted);
+}
+
+/* Stack */
+.cap__stack {
+  margin-top: clamp(3rem, 8vw, 6rem);
+  padding-top: clamp(2rem, 4vw, 3rem);
+  border-top: 1px solid var(--rule);
+}
+
+.cap__stack-label {
+  margin-bottom: 1.75rem;
+}
+
+.cap__groups {
+  display: grid;
+  gap: clamp(1.5rem, 3vw, 2.5rem);
+}
+
+@media (min-width: 48rem) {
+  .cap__groups {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (min-width: 75rem) {
+  .cap__groups {
+    grid-template-columns: repeat(4, 1fr);
+  }
+}
+
+.cap__group h3 {
+  margin-bottom: 0.9rem;
+  font-family: var(--mono);
+  font-size: var(--t-micro);
+  font-weight: 500;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cap__group ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.cap__group li {
+  padding: 0.35rem 0.65rem;
+  border: 1px solid var(--rule);
+  font-size: 0.8125rem;
+  transition:
+    background 0.35s ease,
+    color 0.35s ease,
+    border-color 0.35s ease;
+}
+
+.cap__group li:hover {
+  background: var(--midnight);
+  border-color: var(--midnight);
+  color: var(--paper);
+}

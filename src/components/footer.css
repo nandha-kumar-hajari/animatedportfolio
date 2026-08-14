@@ -1,0 +1,43 @@
+.footer {
+  padding-block: clamp(1.25rem, 3vw, 2rem);
+  background: var(--midnight);
+  border-top: 1px solid var(--rule);
+}
+
+.footer__inner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem 2rem;
+  font-family: var(--mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.footer__unit b {
+  color: var(--paper);
+  font-weight: 500;
+  font-variant-numeric: tabular-nums;
+}
+
+.footer__built {
+  display: none;
+}
+
+@media (min-width: 62rem) {
+  .footer__built {
+    display: block;
+  }
+}
+
+.footer__top {
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.footer__top:hover {
+  color: var(--signal);
+}

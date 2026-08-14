@@ -1,0 +1,33 @@
+.marquee {
+  position: relative;
+  overflow: hidden;
+  padding-block: clamp(0.9rem, 2vw, 1.4rem);
+  background: var(--signal);
+  color: var(--midnight);
+  border-block: 1px solid var(--midnight);
+}
+
+.marquee__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+}
+
+.marquee__item {
+  display: flex;
+  align-items: center;
+  gap: clamp(1.25rem, 3vw, 2.5rem);
+  padding-right: clamp(1.25rem, 3vw, 2.5rem);
+  font-family: var(--display);
+  font-weight: 600;
+  font-variation-settings: "wdth" 108;
+  font-size: clamp(0.95rem, 1.6vw, 1.35rem);
+  letter-spacing: 0.01em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+.marquee__item svg {
+  flex: none;
+  opacity: 0.72;
+}

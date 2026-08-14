@@ -1,0 +1,50 @@
+/* Blueprint palette — deep indigo field, bone type, ember signal, periwinkle wire. */
+:root {
+  --midnight: #0b1026;
+  --midnight-2: #101736;
+  --midnight-3: #161f45;
+  --paper: #f2eee4;
+  --paper-dim: #cdc9c0;
+  --signal: #ff5e2b;
+  --wire: #7d8cff;
+  --mint: #7ee0c0;
+  --slate: #6b7398;
+
+  --bg: var(--midnight);
+  --fg: var(--paper);
+  --muted: #8d95b8;
+  --rule: rgba(242, 238, 228, 0.14);
+  --rule-strong: rgba(242, 238, 228, 0.32);
+
+  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
+  --body: "Switzer", "Archivo", -apple-system, BlinkMacSystemFont, sans-serif;
+  --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  /* Fluid type scale */
+  --t-mega: clamp(4.5rem, 20vw, 20rem);
+  --t-xxl: clamp(2.5rem, 5.6vw, 5.25rem);
+  --t-xl: clamp(2rem, 5.2vw, 4.75rem);
+  --t-lg: clamp(1.5rem, 2.9vw, 2.5rem);
+  --t-md: clamp(1.0625rem, 1.35vw, 1.3125rem);
+  --t-sm: 0.9375rem;
+  --t-xs: 0.75rem;
+  --t-micro: 0.6875rem;
+
+  --gut: clamp(1.25rem, 4.5vw, 5rem);
+  --section-y: clamp(6rem, 14vh, 12rem);
+  --maxw: 96rem;
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-inout: cubic-bezier(0.76, 0, 0.24, 1);
+}
+
+/* Paper-inverted sections */
+.invert {
+  --bg: var(--paper);
+  --fg: var(--midnight);
+  --muted: #5d6485;
+  --rule: rgba(11, 16, 38, 0.16);
+  --rule-strong: rgba(11, 16, 38, 0.4);
+  background: var(--bg);
+  color: var(--fg);
+}
