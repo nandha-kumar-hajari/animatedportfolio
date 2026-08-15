@@ -1,6 +1,5 @@
 .work {
-  background: var(--midnight-2);
-  border-top: 1px solid var(--rule);
+  border-top: 1px solid rgba(21, 24, 15, 0.14);
 }
 
 .work__list {
@@ -14,7 +13,7 @@
 }
 
 .work__row.is-open {
-  background: linear-gradient(to right, rgba(125, 140, 255, 0.09), transparent 70%);
+  background: linear-gradient(to right, rgba(165, 220, 182, 0.12), transparent 72%);
 }
 
 .work__head {
@@ -23,7 +22,7 @@
   align-items: baseline;
   gap: 0.5rem 1rem;
   width: 100%;
-  padding: clamp(1.1rem, 2.2vw, 1.7rem) 0;
+  padding: clamp(1.15rem, 2.2vw, 1.75rem) 0;
   text-align: left;
   cursor: pointer;
 }
@@ -44,17 +43,16 @@
 }
 
 .work__row.is-open .work__num {
-  color: var(--signal);
+  color: var(--mint);
 }
 
 .work__name {
   font-family: var(--display);
   font-weight: 700;
-  font-variation-settings: "wdth" 106;
   font-size: clamp(1.5rem, 2.4vw, 2.2rem);
   line-height: 0.98;
-  text-wrap: nowrap;
   letter-spacing: -0.03em;
+  text-wrap: nowrap;
   text-transform: uppercase;
   transition: color 0.4s ease;
 }
@@ -93,8 +91,13 @@
 .work__plus {
   position: relative;
   justify-self: end;
-  width: 1rem;
-  height: 1rem;
+  width: 1.9rem;
+  height: 1.9rem;
+  border: 1px solid var(--rule-strong);
+  border-radius: 50%;
+  transition:
+    background 0.45s var(--ease-out),
+    border-color 0.45s var(--ease-out);
 }
 
 .work__plus::before,
@@ -108,17 +111,19 @@
 }
 
 .work__plus::before {
-  width: 100%;
+  width: 0.7rem;
   height: 1px;
 }
 
 .work__plus::after {
   width: 1px;
-  height: 100%;
+  height: 0.7rem;
 }
 
 .work__row.is-open .work__plus {
-  color: var(--signal);
+  background: var(--mint);
+  border-color: var(--mint);
+  color: var(--ink);
 }
 
 .work__row.is-open .work__plus::after {
@@ -172,8 +177,8 @@
 .work__detail {
   max-width: 58ch;
   font-size: var(--t-sm);
-  line-height: 1.7;
-  color: var(--paper);
+  line-height: 1.75;
+  color: var(--fg);
 }
 
 .work__meta {
@@ -205,7 +210,7 @@
 
 .work__link {
   align-self: flex-start;
-  color: var(--signal);
+  color: var(--mint);
 }
 
 .work__tags {
@@ -215,8 +220,9 @@
 }
 
 .work__tags li {
-  padding: 0.3rem 0.6rem;
-  border: 1px solid var(--rule);
+  padding: 0.32rem 0.65rem;
+  background: rgba(165, 220, 182, 0.14);
+  border-radius: 2rem;
   font-family: var(--mono);
   font-size: 0.625rem;
   letter-spacing: 0.12em;

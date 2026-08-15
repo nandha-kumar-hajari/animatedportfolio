@@ -1,11 +1,18 @@
+/* Mobile only — on desktop the fixed rail carries navigation and the hero
+   holds its own inline links. */
 .nav {
   position: fixed;
   top: 0;
   left: 0;
   right: 0;
   z-index: 120;
-  color: var(--paper);
-  mix-blend-mode: normal;
+  color: var(--ink);
+}
+
+@media (min-width: 68rem) {
+  .nav {
+    display: none;
+  }
 }
 
 .nav__bar {
@@ -29,42 +36,29 @@
   content: "";
   position: absolute;
   inset: 0;
-  background: rgba(11, 16, 38, 0.72);
-  backdrop-filter: blur(14px);
-  border-bottom: 1px solid rgba(242, 238, 228, 0.1);
+  background: rgba(247, 246, 238, 0.72);
+  backdrop-filter: var(--glass);
+  border-bottom: 1px solid var(--rule);
   animation: nav-in 0.5s var(--ease-out);
 }
 
-/* Over the paper sections the bar flips its palette. */
-.nav.is-light {
-  color: var(--midnight);
+/* Over the one dark section the bar flips its palette. */
+.nav.is-dark {
+  color: var(--cream);
 }
 
-.nav.is-light.is-condensed::before {
-  background: rgba(242, 238, 228, 0.78);
-  border-bottom-color: rgba(11, 16, 38, 0.12);
+.nav.is-dark.is-condensed::before {
+  background: rgba(21, 24, 15, 0.78);
+  border-bottom-color: rgba(243, 240, 231, 0.14);
 }
 
-.nav.is-light .nav__link,
-.nav.is-light .nav__resume {
-  color: rgba(11, 16, 38, 0.68);
+.nav.is-dark .nav__resume {
+  border-color: rgba(243, 240, 231, 0.3);
+  color: var(--cream);
 }
 
-.nav.is-light .nav__link:hover,
-.nav.is-light .nav__resume:hover {
-  color: var(--midnight);
-}
-
-.nav.is-light .nav__resume {
-  border-color: rgba(11, 16, 38, 0.28);
-}
-
-.nav.is-light .nav__resume:hover {
-  color: var(--paper);
-}
-
-.nav.is-light .nav__toggle span {
-  background: var(--midnight);
+.nav.is-dark .nav__toggle span {
+  background: var(--cream);
 }
 
 @keyframes nav-in {
@@ -80,7 +74,6 @@
   gap: 0.4rem;
   font-family: var(--display);
   font-weight: 700;
-  font-variation-settings: "wdth" 118;
   font-size: 0.95rem;
   letter-spacing: 0.08em;
 }
@@ -88,19 +81,12 @@
 .nav__mark-dot {
   width: 0.34rem;
   height: 0.34rem;
-  background: var(--signal);
-  transform: rotate(45deg);
+  background: var(--moss);
+  border-radius: 50%;
 }
 
 .nav__links {
   display: none;
-  gap: clamp(1.25rem, 2.6vw, 2.6rem);
-}
-
-@media (min-width: 62rem) {
-  .nav__links {
-    display: flex;
-  }
 }
 
 .nav__link,
@@ -109,13 +95,10 @@
   font-size: var(--t-micro);
   letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: rgba(242, 238, 228, 0.72);
-  transition: color 0.3s ease;
-}
-
-.nav__link:hover,
-.nav__resume:hover {
-  color: var(--paper);
+  color: inherit;
+  transition:
+    background 0.3s ease,
+    color 0.3s ease;
 }
 
 .nav__end {
@@ -127,13 +110,14 @@
 .nav__resume {
   display: none;
   padding: 0.55rem 0.95rem;
-  border: 1px solid rgba(242, 238, 228, 0.24);
-  color: var(--paper);
+  border: 1px solid var(--rule-strong);
+  border-radius: 2rem;
 }
 
 .nav__resume:hover {
-  background: var(--signal);
-  border-color: var(--signal);
+  background: var(--mint);
+  border-color: var(--mint);
+  color: var(--ink);
 }
 
 @media (min-width: 48rem) {
@@ -149,16 +133,10 @@
   cursor: pointer;
 }
 
-@media (min-width: 62rem) {
-  .nav__toggle {
-    display: none;
-  }
-}
-
 .nav__toggle span {
   display: block;
   height: 1.5px;
-  background: var(--paper);
+  background: currentColor;
   transition: transform 0.4s var(--ease-out);
 }
 
@@ -180,7 +158,8 @@
   justify-content: center;
   gap: 3rem;
   padding: 6rem var(--gut) 3rem;
-  background: var(--midnight-2);
+  background: var(--surface);
+  color: var(--ink);
   clip-path: inset(0 0 100% 0);
   transition: clip-path 0.7s var(--ease-inout);
   pointer-events: none;
@@ -203,7 +182,6 @@
   padding: 0.9rem 0;
   font-family: var(--display);
   font-weight: 600;
-  font-variation-settings: "wdth" 110;
   font-size: clamp(2rem, 9vw, 3rem);
   line-height: 1;
   text-transform: uppercase;
@@ -219,7 +197,7 @@
 .nav__sheet-num {
   font-family: var(--mono);
   font-size: var(--t-micro);
-  color: var(--signal);
+  color: var(--moss);
 }
 
 .nav__sheet-foot {

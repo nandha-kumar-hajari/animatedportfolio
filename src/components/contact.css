@@ -1,7 +1,5 @@
 .contact {
-  background:
-    radial-gradient(90% 70% at 20% 100%, rgba(255, 94, 43, 0.16), transparent 62%),
-    var(--midnight);
+  background: radial-gradient(90% 70% at 18% 100%, rgba(165, 220, 182, 0.34), transparent 64%);
   border-top: 1px solid var(--rule);
   padding-bottom: clamp(3rem, 6vh, 5rem);
 }
@@ -23,24 +21,24 @@
   font-size: var(--t-micro);
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--paper);
+  color: var(--ink);
 }
 
 .contact__dot {
   width: 0.45rem;
   height: 0.45rem;
   border-radius: 50%;
-  background: var(--mint);
-  box-shadow: 0 0 0 0 rgba(126, 224, 192, 0.55);
+  background: var(--moss);
+  box-shadow: 0 0 0 0 rgba(47, 122, 85, 0.5);
   animation: pulse 2.4s infinite;
 }
 
 @keyframes pulse {
   70% {
-    box-shadow: 0 0 0 0.5rem rgba(126, 224, 192, 0);
+    box-shadow: 0 0 0 0.5rem rgba(47, 122, 85, 0);
   }
   100% {
-    box-shadow: 0 0 0 0 rgba(126, 224, 192, 0);
+    box-shadow: 0 0 0 0 rgba(47, 122, 85, 0);
   }
 }
 
@@ -57,26 +55,25 @@
   display: block;
   width: max-content;
   font-size: 14vw; /* replaced on mount by fit-to-width measurement */
-  font-variation-settings: "wdth" 116, "wght" 700;
   white-space: nowrap;
   transition: color 0.5s var(--ease-out);
 }
 
 .contact__line--outline {
   color: transparent;
-  -webkit-text-stroke: 1.1px rgba(242, 238, 228, 0.55);
+  -webkit-text-stroke: 1.1px rgba(21, 24, 15, 0.3);
   transition:
     color 0.5s var(--ease-out),
     -webkit-text-stroke-color 0.5s var(--ease-out);
 }
 
 .contact__type:hover .contact__line {
-  color: var(--signal);
+  color: var(--moss);
 }
 
 .contact__type:hover .contact__line--outline {
   color: transparent;
-  -webkit-text-stroke-color: var(--signal);
+  -webkit-text-stroke-color: var(--moss);
 }
 
 .contact__grid {

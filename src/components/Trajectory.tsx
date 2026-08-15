@@ -26,60 +26,87 @@ function Reel({ digit }: { digit: string }) {
   );
 }
 
+/**
+ * The wire that carries the eye from one card to the next. Endpoints sit at
+ * 26% and 74% of the width — the centres of the alternating cards.
+ */
+function Connector({ toRight }: { toRight: boolean }) {
+  const from = toRight ? 52 : 148;
+  const to = toRight ? 148 : 52;
+  return (
+    <div className={`traj__link${toRight ? " to-right" : ""}`} aria-hidden="true">
+      {/* Uniform scaling — a stretched viewBox makes the draw-on dash uneven. */}
+      <svg className="traj__wire" viewBox="0 0 1000 150" fill="none">
+        <path
+          className="traj__wire-path"
+          d={`M ${from * 5} 0 C ${from * 5} 74, ${to * 5} 62, ${to * 5} 150`}
+        />
+      </svg>
+      {/* Nodes are DOM, not SVG: the stretched viewBox would flatten circles. */}
+      <span className="traj__node traj__node--from" />
+      <span className="traj__node traj__node--to" />
+    </div>
+  );
+}
+
 export default function Trajectory() {
   const root = useRef<HTMLElement>(null);
-  const track = useRef<HTMLDivElement>(null);
   const [active, setActive] = useState(0);
 
   useGSAP(
     () => {
-      const mm = gsap.matchMedia();
+      if (prefersReducedMotion()) return;
 
-      mm.add("(min-width: 62rem) and (prefers-reduced-motion: no-preference)", () => {
-        const el = track.current!;
-        const distance = () => el.scrollWidth - window.innerWidth + window.innerWidth * 0.08;
-
-        gsap.to(el, {
-          x: () => -distance(),
+      const cards = gsap.utils.toArray<HTMLElement>(".traj__card");
+      cards.forEach((card, i) => {
+        // Cards resolve out of focus on the way in and soften again on the way
+        // out, so only the card you are reading is fully sharp.
+        gsap.fromTo(
+          card,
+          { filter: "blur(9px)", opacity: 0.25, y: 44 },
+          {
+            filter: "blur(0px)",
+            opacity: 1,
+            y: 0,
+            ease: "none",
+            scrollTrigger: { trigger: card, start: "top 92%", end: "top 58%", scrub: 0.6 },
+          },
+        );
+        gsap.to(card, {
+          filter: "blur(7px)",
+          opacity: 0.3,
           ease: "none",
+          scrollTrigger: { trigger: card, start: "bottom 46%", end: "bottom 8%", scrub: 0.6 },
+        });
+        gsap.to(card, {
           scrollTrigger: {
-            trigger: root.current,
-            start: "top top",
-            end: () => `+=${distance()}`,
-            pin: true,
-            scrub: 0.8,
-            invalidateOnRefresh: true,
-            anticipatePin: 1,
-            onUpdate: (self) => {
-              const i = Math.min(
-                trajectory.length - 1,
-                Math.round(self.progress * (trajectory.length - 1)),
-              );
-              setActive(i);
-            },
+            trigger: card,
+            start: "top 62%",
+            end: "bottom 42%",
+            onToggle: (self) => self.isActive && setActive(i),
           },
         });
       });
 
-      mm.add("(max-width: 61.99rem)", () => {
-        const panels = gsap.utils.toArray<HTMLElement>(".traj__panel");
-        panels.forEach((panel, i) => {
-          gsap.from(panel, {
-            y: 48,
-            opacity: 0,
-            duration: 0.9,
-            ease: "power3.out",
+      // The wire extends with the scroll itself, so the line grows under the
+      // reader rather than playing an animation at them.
+      gsap.utils.toArray<SVGPathElement>(".traj__wire-path").forEach((p) => {
+        const len = p.getTotalLength();
+        gsap.fromTo(
+          p,
+          { strokeDasharray: len, strokeDashoffset: len },
+          {
+            strokeDashoffset: 0,
+            ease: "none",
             scrollTrigger: {
-              trigger: panel,
-              start: "top 85%",
-              onEnter: () => setActive(i),
-              onEnterBack: () => setActive(i),
+              trigger: p.closest(".traj__link"),
+              start: "top 92%",
+              end: "bottom 62%",
+              scrub: 0.5,
             },
-          });
-        });
+          },
+        );
       });
-
-      return () => mm.revert();
     },
     { scope: root },
   );
@@ -87,9 +114,9 @@ export default function Trajectory() {
   const year = trajectory[active].year;
 
   return (
-    <section className="traj" id="trajectory" ref={root}>
-      <div className="traj__pin">
-        <div className="traj__head shell">
+    <section className="section traj" id="trajectory" ref={root}>
+      <div className="shell">
+        <div className="traj__head">
           <div>
             <p className="eyebrow">
               <span className="eyebrow-num">03</span> Trajectory
@@ -100,26 +127,28 @@ export default function Trajectory() {
           </div>
 
           <div className="traj__year" aria-hidden="true">
-            {year.split("").map((d, i) => (
-              <Reel digit={d} key={i} />
-            ))}
+            <span className="traj__year-tick">Now reading</span>
+            <span className="traj__year-reels">
+              {year.split("").map((d, i) => (
+                <Reel digit={d} key={i} />
+              ))}
+            </span>
           </div>
         </div>
 
-        <div className="traj__viewport">
-          <div className="traj__track" ref={track}>
-            {trajectory.map((t, i) => (
-              <article
-                className={`traj__panel${i === active ? " is-active" : ""}`}
-                key={t.year}
-                aria-current={i === active ? "step" : undefined}
-              >
-                <div className="traj__panel-top">
+        <ol className="traj__list">
+          {trajectory.map((t, i) => (
+            <li className={`traj__row${i % 2 ? " is-right" : ""}`} key={t.year}>
+              <article className={`traj__card${i === active ? " is-active" : ""}`}>
+                <div className="traj__card-top">
                   <span className="traj__step">
                     {String(i + 1).padStart(2, "0")} / {String(trajectory.length).padStart(2, "0")}
                   </span>
-                  <span className="traj__panel-year">{t.year}</span>
+                  <span className="traj__card-year">{t.year}</span>
                 </div>
+                <span className="traj__ghost" aria-hidden="true">
+                  &rsquo;{t.year.slice(2)}
+                </span>
                 <h3 className="traj__headline">{t.headline}</h3>
                 <p className="traj__role">
                   {t.role} <span>·</span> {t.org}
@@ -131,18 +160,11 @@ export default function Trajectory() {
                   ))}
                 </ul>
               </article>
-            ))}
-          </div>
-        </div>
 
-        <div className="traj__rail shell" aria-hidden="true">
-          {trajectory.map((t, i) => (
-            <span className={`traj__tick${i <= active ? " is-on" : ""}`} key={t.year}>
-              <i />
-              {t.year}
-            </span>
+              {i < trajectory.length - 1 && <Connector toRight={i % 2 === 0} />}
+            </li>
           ))}
-        </div>
+        </ol>
       </div>
     </section>
   );

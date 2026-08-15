@@ -16,7 +16,7 @@ export default function Nav({ ready }: { ready: boolean }) {
   const root = useRef<HTMLElement>(null);
   const [open, setOpen] = useState(false);
   const [condensed, setCondensed] = useState(false);
-  const [light, setLight] = useState(false);
+  const [onDark, setOnDark] = useState(false);
 
   useGSAP(
     () => {
@@ -44,12 +44,12 @@ export default function Nav({ ready }: { ready: boolean }) {
   // The bar sits over both palettes, so it swaps contrast with the section beneath it.
   useEffect(() => {
     if (!ready) return;
-    const triggers = Array.from(document.querySelectorAll<HTMLElement>(".invert")).map((section) =>
+    const triggers = Array.from(document.querySelectorAll<HTMLElement>(".dark")).map((section) =>
       ScrollTrigger.create({
         trigger: section,
         start: "top 64px",
         end: "bottom 64px",
-        onToggle: (self) => setLight(self.isActive),
+        onToggle: (self) => setOnDark(self.isActive),
       }),
     );
     return () => triggers.forEach((t) => t.kill());
@@ -78,7 +78,7 @@ export default function Nav({ ready }: { ready: boolean }) {
 
   return (
     <header
-      className={`nav${condensed ? " is-condensed" : ""}${light && !open ? " is-light" : ""}`}
+      className={`nav${condensed ? " is-condensed" : ""}${onDark && !open ? " is-dark" : ""}`}
       ref={root}
     >
       <div className="nav__bar">

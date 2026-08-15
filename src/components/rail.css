@@ -1,0 +1,288 @@
+.rail {
+  display: none;
+}
+
+/* Fixed, so full-bleed section backgrounds still run edge to edge behind it. */
+@media (min-width: 68rem) {
+  .rail {
+    position: fixed;
+    top: clamp(0.75rem, 2vh, 1.25rem);
+    left: max(var(--gut), calc((100vw - var(--maxw)) / 2 + var(--gut)));
+    z-index: 90;
+    display: flex;
+    flex-direction: column;
+    gap: 0.5rem;
+    width: var(--rail-w);
+    max-height: calc(100svh - 2rem);
+    font-size: 0.8125rem;
+    color: var(--ink);
+  }
+}
+
+/* Cards with no hero counterpart grow into place as the hero leaves, rather
+   than sliding in — the same panel vocabulary the rest of the page uses. */
+.rail__late {
+  opacity: 0;
+  transform: scale(0.5);
+  transform-origin: 0% 50%;
+  pointer-events: none;
+  transition:
+    opacity 0.55s var(--ease-out),
+    transform 0.7s var(--ease-out);
+}
+
+.rail.is-visible .rail__late {
+  opacity: 1;
+  transform: scale(1);
+  pointer-events: auto;
+}
+
+/* Each card trails the one above it, so the rail assembles top to bottom. */
+.rail.is-visible .rail__nav {
+  transition-delay: 0.06s;
+}
+
+.rail.is-visible .rail__agents {
+  transition-delay: 0.12s;
+}
+
+.rail.is-visible .rail__email {
+  transition-delay: 0.18s;
+}
+
+.rail.is-visible .rail__cta {
+  transition-delay: 0.24s;
+}
+
+.rail__card {
+  position: relative;
+  padding: 0.85rem 0.9rem;
+  background: var(--surface);
+  border: var(--card-border);
+  border-radius: var(--radius-sm);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: var(--glass);
+}
+
+/* Identity */
+.rail__id {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  padding-block: 0.7rem;
+}
+
+.rail__mark {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 0.95rem;
+  letter-spacing: 0.06em;
+  color: var(--ink);
+  background: var(--mint);
+  padding: 0.28rem 0.5rem 0.32rem;
+  border-radius: 0.35rem;
+}
+
+.rail__mark sup {
+  font-size: 0.5em;
+  vertical-align: super;
+}
+
+.rail__socials {
+  display: flex;
+  gap: 0.35rem;
+}
+
+/* Small marks pop from further down than panels, arriving after them. */
+.rail__socials a {
+  display: grid;
+  place-items: center;
+  width: 1.65rem;
+  height: 1.65rem;
+  border: 1px solid var(--rule);
+  border-radius: 0.35rem;
+  color: var(--ink);
+  opacity: 0;
+  transform: scale(0.3);
+  transition:
+    opacity 0.45s var(--ease-out) 0.25s,
+    transform 0.55s var(--ease-out) 0.25s,
+    background 0.3s ease,
+    border-color 0.3s ease;
+}
+
+.rail.is-visible .rail__socials a {
+  opacity: 1;
+  transform: scale(1);
+}
+
+.rail__socials a:hover {
+  background: var(--mint);
+  border-color: var(--mint);
+}
+
+.rail__blurb {
+  color: var(--muted);
+  font-size: 0.75rem;
+  line-height: 1.5;
+}
+
+/* Stats */
+.rail__stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0.5rem;
+  text-align: center;
+}
+
+.rail__stats > div {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.35rem 0.2rem;
+}
+
+.rail__stats > div:first-child {
+  border-right: 1px solid var(--rule);
+}
+
+.rail__stat-v {
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: 1.55rem;
+  line-height: 1;
+  letter-spacing: -0.03em;
+  color: var(--moss);
+}
+
+.rail__stat-v i {
+  font-style: normal;
+  font-size: 0.6em;
+}
+
+.rail__stat-l {
+  font-family: var(--mono);
+  font-size: 0.5625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+/* Section nav */
+.rail__nav {
+  display: grid;
+  gap: 0.12rem;
+  padding: 0.55rem;
+}
+
+.rail__link {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.42rem 0.6rem;
+  border-radius: 0.4rem;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  transition:
+    background 0.35s var(--ease-out),
+    color 0.35s var(--ease-out);
+}
+
+.rail__link:hover {
+  color: var(--ink);
+  background: rgba(21, 24, 15, 0.05);
+}
+
+.rail__link.is-active {
+  background: var(--mint);
+  color: var(--ink);
+}
+
+.rail__link-icon {
+  font-size: 0.6em;
+  opacity: 0.7;
+}
+
+/* Agent marquee */
+.rail__agents {
+  padding: 0.55rem 0;
+  overflow: hidden;
+}
+
+.rail__agents-mask {
+  overflow: hidden;
+  mask-image: linear-gradient(to right, transparent, #000 12%, #000 88%, transparent);
+}
+
+.rail__agents-track {
+  display: flex;
+  gap: 1.1rem;
+  width: max-content;
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--muted);
+  white-space: nowrap;
+  animation: rail-scroll 26s linear infinite;
+}
+
+@keyframes rail-scroll {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .rail__agents-track {
+    animation: none;
+  }
+}
+
+/* Email + CTA */
+.rail__email {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  width: 100%;
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  color: var(--muted);
+  cursor: pointer;
+  transition: color 0.3s ease;
+}
+
+.rail__email:hover {
+  color: var(--ink);
+}
+
+.rail__email span {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.rail__cta {
+  padding: 0.85rem 1rem;
+  border-radius: 2rem;
+  background: var(--mint);
+  color: var(--ink);
+  font-family: var(--mono);
+  font-size: 0.6875rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  text-align: center;
+  box-shadow: var(--shadow-sm);
+  transition:
+    transform 0.35s var(--ease-out),
+    filter 0.35s ease;
+}
+
+.rail__cta:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.04);
+}

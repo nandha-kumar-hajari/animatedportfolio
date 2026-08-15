@@ -1,23 +1,35 @@
-/* Blueprint palette — deep indigo field, bone type, ember signal, periwinkle wire. */
+/* Creamy white + pastel green. Ink for type, moss for small accents that must
+   stay readable, mint for filled surfaces that carry ink text on top. */
 :root {
-  --midnight: #0b1026;
-  --midnight-2: #101736;
-  --midnight-3: #161f45;
-  --paper: #f2eee4;
-  --paper-dim: #cdc9c0;
-  --signal: #ff5e2b;
-  --wire: #7d8cff;
-  --mint: #7ee0c0;
-  --slate: #6b7398;
+  /* Base carries tone on purpose: translucent cards need something behind
+     them to blur, otherwise the glass reads as flat paint. */
+  --cream: #e8e6d9;
+  --cream-2: #dcdaca;
+  --surface: rgba(251, 250, 245, 0.86);
+  --surface-solid: #f7f6ee;
+  --ink: #15180f;
+  --ink-soft: #2b2f22;
+  --mint: #a5dcb6;
+  --mint-soft: #cdead6;
+  --moss: #2f7a55;
+  --clay: #c8613c;
 
-  --bg: var(--midnight);
-  --fg: var(--paper);
-  --muted: #8d95b8;
-  --rule: rgba(242, 238, 228, 0.14);
-  --rule-strong: rgba(242, 238, 228, 0.32);
+  --bg: var(--cream);
+  --fg: var(--ink);
+  --muted: #585d4f;
+  --rule: rgba(21, 24, 15, 0.14);
+  --rule-strong: rgba(21, 24, 15, 0.3);
 
-  --display: "Archivo", "Helvetica Neue", Arial, sans-serif;
-  --body: "Switzer", "Archivo", -apple-system, BlinkMacSystemFont, sans-serif;
+  --signal: var(--moss);
+  --signal-fill: var(--mint);
+  --on-fill: var(--ink);
+
+  --shadow-sm: 0 1px 2px rgba(21, 24, 15, 0.04);
+  --shadow-md: 0 1px 2px rgba(21, 24, 15, 0.04), 0 10px 28px rgba(21, 24, 15, 0.07);
+  --shadow-lg: 0 2px 4px rgba(21, 24, 15, 0.05), 0 24px 60px rgba(21, 24, 15, 0.1);
+
+  --display: "General Sans", "Helvetica Neue", Arial, sans-serif;
+  --body: "General Sans", -apple-system, BlinkMacSystemFont, sans-serif;
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
 
   /* Fluid type scale */
@@ -31,20 +43,33 @@
   --t-micro: 0.6875rem;
 
   --gut: clamp(1.25rem, 4.5vw, 5rem);
-  --section-y: clamp(6rem, 14vh, 12rem);
+  /* The reference paces its page through air: 13,863px of scroll for less
+     content than ours held in 10,000px, so each section arrives after a quiet
+     stretch instead of immediately after the last one. */
+  --section-y: clamp(7.5rem, 19vh, 15rem);
   --maxw: 96rem;
+  --radius: 0.65rem;
+  --radius-sm: 0.5rem;
+  --glass: blur(16px) saturate(1.05);
+  --card-border: 1px solid rgba(21, 24, 15, 0.09);
+
+  --rail-w: 15rem;
+  --rail-offset: 0rem;
 
   --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
   --ease-inout: cubic-bezier(0.76, 0, 0.24, 1);
 }
 
-/* Paper-inverted sections */
-.invert {
-  --bg: var(--paper);
-  --fg: var(--midnight);
-  --muted: #5d6485;
-  --rule: rgba(11, 16, 38, 0.16);
-  --rule-strong: rgba(11, 16, 38, 0.4);
+/* The one dark band in the page, the way the reference gives its project wall
+   its own weight. */
+.dark {
+  --bg: var(--ink);
+  --fg: var(--cream);
+  --muted: #9aa08c;
+  --rule: rgba(243, 240, 231, 0.14);
+  --rule-strong: rgba(243, 240, 231, 0.34);
+  --surface: #1d2116;
+  --signal: var(--mint);
   background: var(--bg);
   color: var(--fg);
 }

@@ -10,20 +10,25 @@ export default function Work() {
   useGSAP(
     () => {
       if (prefersReducedMotion()) return;
-      gsap.from(".work__row", {
-        yPercent: 30,
-        opacity: 0,
-        duration: 0.9,
-        stagger: 0.07,
-        ease: "power3.out",
-        scrollTrigger: { trigger: ".work__list", start: "top 80%" },
-      });
+      gsap.fromTo(
+        ".work__row",
+        { y: 26, opacity: 0, filter: "blur(6px)" },
+        {
+          y: 0,
+          opacity: 1,
+          filter: "blur(0px)",
+          duration: 0.9,
+          stagger: 0.07,
+          ease: "power3.out",
+          scrollTrigger: { trigger: ".work__list", start: "top 82%" },
+        },
+      );
     },
     { scope: root },
   );
 
   return (
-    <section className="section work" id="work" ref={root}>
+    <section className="section dark work" id="work" ref={root}>
       <div className="shell">
         <div className="section-head">
           <div>

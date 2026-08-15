@@ -28,15 +28,28 @@ site — no component changes needed. Images and the résumé download live in `
 | Section | Component | Notes |
 | --- | --- | --- |
 | Boot sequence | `Preloader` | Counter to 100, then a clip-path handoff to the hero |
-| Hero | `Hero` | Name fitted edge to edge by measurement, variable-width load animation |
+| Hero | `Hero` | Name fitted edge to edge by measurement; cut-out portrait layered in front of it; floating proof plates |
+| Companion rail | `Rail` | Fixed desktop sidebar: identity, stats, live section state, copy-email, résumé. Fades in once the hero leaves |
 | One command, every agent | `FanOut` | SVG diagram; fan on desktop, trunk-and-branch on mobile |
 | Credential strip | `Marquee` | Scroll direction steers the loop |
 | What changed | `Impact` | Counters run on scroll into view |
-| Trajectory | `Trajectory` | Pinned horizontal scrub with digit-reel years |
+| Trajectory | `Trajectory` | Alternating cards joined by wires that draw on scroll, digit-reel year readout |
 | Selected work | `Work` | Accordion rows, open on hover or click |
 | Capabilities + stack | `Capabilities` | Sticky column beside the list |
 | Credentials | `Credentials` | Includes the Anthropic certificate |
 | Contact | `Contact` | Fitted type, magnetic download button |
+
+Navigation splits by breakpoint: the rail owns it on desktop (the top bar is hidden
+there), while below 68rem the fixed top bar and its sheet take over. Sections leave room
+for the rail through the `--rail-offset` token rather than a wrapper, so their backgrounds
+still run edge to edge behind it.
+
+## Images
+
+`public/img/portrait-cut.webp` is the hero figure with its background removed — generated
+from the original photo with macOS Vision (`VNGenerateForegroundInstanceMaskRequest`),
+cropped to the subject, then encoded to WebP (93 KB, down from 1.6 MB as PNG). To swap the
+photo, run the same two steps and keep the file name.
 
 Design tokens (palette, type scale, spacing) are in
 [`src/styles/tokens.css`](src/styles/tokens.css). The `.invert` class flips any section to

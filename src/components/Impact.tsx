@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { gsap, useGSAP, SplitText, prefersReducedMotion } from "../lib/gsap";
+import { gsap, useGSAP, prefersReducedMotion } from "../lib/gsap";
 import { impact, profile } from "../data/content";
 import "./impact.css";
 
@@ -40,16 +40,6 @@ export default function Impact() {
     () => {
       if (prefersReducedMotion()) return;
 
-      const split = new SplitText(".impact__intro", { type: "lines", linesClass: "split-line" });
-      gsap.from(split.lines, {
-        yPercent: 100,
-        opacity: 0,
-        duration: 1,
-        stagger: 0.06,
-        ease: "power3.out",
-        scrollTrigger: { trigger: ".impact__intro", start: "top 82%" },
-      });
-
       gsap.from(".impact__item", {
         y: 40,
         opacity: 0,
@@ -58,14 +48,12 @@ export default function Impact() {
         ease: "power3.out",
         scrollTrigger: { trigger: ".impact__grid", start: "top 82%" },
       });
-
-      return () => split.revert();
     },
     { scope: root },
   );
 
   return (
-    <section className="section invert impact" id="impact" ref={root}>
+    <section className="section impact" id="impact" ref={root}>
       <div className="shell">
         <div className="section-head">
           <div>

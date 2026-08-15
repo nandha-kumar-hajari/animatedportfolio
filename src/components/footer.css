@@ -1,6 +1,5 @@
 .footer {
   padding-block: clamp(1.25rem, 3vw, 2rem);
-  background: var(--midnight);
   border-top: 1px solid var(--rule);
 }
 
@@ -18,7 +17,7 @@
 }
 
 .footer__unit b {
-  color: var(--paper);
+  color: var(--ink);
   font-weight: 500;
   font-variant-numeric: tabular-nums;
 }
@@ -39,5 +38,5 @@
 }
 
 .footer__top:hover {
-  color: var(--signal);
+  color: var(--moss);
 }

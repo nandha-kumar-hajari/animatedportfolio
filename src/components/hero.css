@@ -3,30 +3,41 @@
   display: flex;
   flex-direction: column;
   min-height: 100svh;
-  padding-top: clamp(5rem, 11vh, 7.5rem);
+  padding-top: clamp(1.5rem, 4vh, 2.75rem);
   overflow: hidden;
+}
+
+/* Soft out-of-focus wash behind the figure — the depth the flat cream lacks. */
+.hero::before {
+  content: "";
+  position: absolute;
+  left: 50%;
+  bottom: -12%;
+  width: min(78rem, 120%);
+  height: 78%;
+  transform: translateX(-50%);
   background:
-    radial-gradient(115% 75% at 76% 6%, rgba(125, 140, 255, 0.17), transparent 60%),
-    radial-gradient(85% 65% at 6% 94%, rgba(255, 94, 43, 0.13), transparent 58%),
-    var(--midnight);
+    radial-gradient(closest-side, rgba(165, 220, 182, 0.85), rgba(165, 220, 182, 0) 72%),
+    radial-gradient(closest-side at 30% 60%, rgba(205, 234, 214, 0.7), rgba(205, 234, 214, 0) 70%);
+  filter: blur(42px);
+  pointer-events: none;
 }
 
 .hero__shell {
+  position: relative;
   flex: 1;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  gap: clamp(1.25rem, 3.5vh, 2.75rem);
-  padding-bottom: clamp(1.25rem, 3vh, 2.25rem);
+  gap: clamp(1rem, 2.5vh, 1.75rem);
+  padding-bottom: clamp(1rem, 2.5vh, 1.75rem);
 }
-
 
 .hero__meta {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
   gap: 1rem;
-  padding-bottom: 0.8rem;
+  padding-bottom: 0.75rem;
   border-bottom: 1px solid var(--rule);
   font-family: var(--mono);
   font-size: var(--t-micro);
@@ -46,10 +57,9 @@
 
 .hero__meta .hero__meta-mid {
   display: none;
-  color: var(--signal);
+  color: var(--moss);
 }
 
-/* Below the breakpoint the row only has room for the role. */
 @media (max-width: 40rem) {
   .hero__meta .line-mask:last-child {
     display: none;
@@ -62,22 +72,24 @@
   }
 }
 
-/* --- Name + portrait stage --- */
+/* --- Layered stage: type, cut-out, plates, headline --- */
 
-/* On a tall viewport the name holds the middle rather than drifting up. */
 .hero__stage {
   position: relative;
-  margin-block: auto;
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  min-height: 0;
 }
 
 .hero__name {
   position: relative;
-  z-index: 2;
+  z-index: 1;
   margin: 0;
   font-family: var(--display);
   font-weight: 700;
   line-height: 0.78;
-  letter-spacing: 0;
   text-transform: uppercase;
   pointer-events: none;
 }
@@ -86,109 +98,216 @@
   display: block;
   width: max-content;
   font-size: 15vw; /* replaced on mount by fit-to-width measurement */
-  font-variation-settings: "wdth" 118, "wght" 700;
   white-space: nowrap;
+  color: var(--mint);
 }
 
-/* Second line is drawn, not filled — the name reads as a schematic outline. */
 .hero__name-line--outline {
   color: transparent;
-  -webkit-text-stroke: 1.1px rgba(242, 238, 228, 0.55);
+  -webkit-text-stroke: 1.1px rgba(21, 24, 15, 0.28);
 }
 
-.hero__portrait {
+/* The cut-out sits in front of the wordmark and is cropped by the section
+   edge — that layering is the hero. */
+.hero__cut {
   position: absolute;
-  right: 4%;
-  bottom: -0.5rem;
-  z-index: 1;
-  width: clamp(8.5rem, 18vw, 14.5rem);
-  aspect-ratio: 3 / 4;
-  margin: 0;
-  background: var(--midnight);
-  overflow: hidden;
-}
-
-.hero__portrait img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-  object-position: 50% 30%;
-  /* Duotone: greyscale ramped onto the midnight field, tinted toward wire. */
-  filter: grayscale(1) contrast(1.28) brightness(1.06);
-  mix-blend-mode: screen;
-}
-
-.hero__portrait::after {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background:
-    linear-gradient(to bottom, rgba(11, 16, 38, 0) 58%, rgba(11, 16, 38, 0.9) 100%),
-    linear-gradient(200deg, rgba(125, 140, 255, 0.42), rgba(255, 94, 43, 0.2));
-  mix-blend-mode: overlay;
+  left: 56%;
+  bottom: 0;
+  z-index: 2;
+  width: auto;
+  height: min(74svh, 44rem);
+  max-width: none;
+  transform: translateX(-50%);
+  object-fit: contain;
+  object-position: bottom center;
+  filter: drop-shadow(0 1.5rem 2.5rem rgba(21, 24, 15, 0.18));
   pointer-events: none;
 }
 
-.hero__portrait-tag {
+/* Invisible markers the rail cards start from. Sized like those cards so the
+   arrival lands exactly, never as a jump. */
+.hero__slot {
   position: absolute;
-  left: 0.6rem;
-  bottom: 0.5rem;
-  z-index: 2;
-  display: flex;
-  flex-direction: column;
-  font-family: var(--mono);
-  font-size: 0.5625rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
-  color: rgba(242, 238, 228, 0.78);
+  z-index: 3;
+  display: none;
+  width: 15rem;
+  opacity: 0;
+  pointer-events: none;
 }
 
-/* No room to layer type over the portrait on a phone — it becomes a plate
-   under the name instead, filling the space the CTAs leave. */
-@media (max-width: 47.99rem) {
-  .hero__portrait {
-    position: static;
-    width: 46%;
-    margin: 1.25rem 0 0 auto;
+@media (min-width: 68rem) {
+  .hero__slot {
+    display: block;
   }
 }
 
-/* --- Body --- */
-
-.hero__body {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: clamp(1.25rem, 3vw, 3rem);
+.hero__slot--stats {
+  left: 0;
+  top: 50%;
+  height: 5rem;
 }
 
+.hero__slot--blurb {
+  right: 0;
+  bottom: 5.75rem;
+  height: 5.25rem;
+}
+
+/* Inline nav, split around the figure */
+.hero__nav {
+  position: absolute;
+  z-index: 3;
+  top: 40%;
+  left: 0;
+  right: 0;
+  display: none;
+  justify-content: space-between;
+  gap: 1rem;
+  font-family: var(--mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+@media (min-width: 62rem) {
+  .hero__nav {
+    display: flex;
+  }
+}
+
+.hero__navlink {
+  color: var(--ink-soft);
+  pointer-events: auto;
+  transition: color 0.3s ease;
+}
+
+.hero__navlink:nth-child(3) {
+  margin-right: 24%;
+}
+
+.hero__navlink:nth-child(4) {
+  margin-left: 24%;
+}
+
+.hero__navlink:hover {
+  color: var(--moss);
+}
+
+/* Headline over the figure */
 .hero__thesis {
-  flex: 1 1 24rem;
+  position: relative;
+  z-index: 3;
+  margin-top: auto;
+  max-width: 19ch;
   font-family: var(--display);
-  font-weight: 500;
-  font-variation-settings: "wdth" 100;
+  font-weight: 600;
   font-size: var(--t-lg);
-  line-height: 1.05;
-  letter-spacing: -0.02em;
+  line-height: 1.02;
+  letter-spacing: -0.025em;
 }
 
 .hero__thesis-line {
   display: block;
 }
 
+.hero__chips {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  padding-top: 0.9rem;
+}
+
+.hero__chip {
+  display: flex;
+  align-items: center;
+  gap: 0.4rem;
+  padding: 0.4rem 0.7rem;
+  background: var(--surface);
+  border: var(--card-border);
+  border-radius: 2rem;
+  font-family: var(--mono);
+  font-size: 0.625rem;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  backdrop-filter: var(--glass);
+}
+
+.hero__chip i {
+  width: 0.35rem;
+  height: 0.35rem;
+  background: var(--moss);
+  border-radius: 50%;
+}
+
+/* --- Foot row --- */
+
+.hero__foot {
+  position: relative;
+  z-index: 3;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem clamp(1rem, 3vw, 2.5rem);
+}
+
+.hero__signoff {
+  font-size: 0.8125rem;
+  line-height: 1.5;
+  color: var(--ink);
+  max-width: 22ch;
+}
+
 .hero__ctas {
   display: flex;
   flex-wrap: wrap;
-  gap: 0.75rem;
+  gap: 0.65rem;
+}
+
+/* On a phone the figure moves out from under the headline and fades into it. */
+@media (max-width: 47.99rem) {
+  .hero__cut {
+    height: min(50svh, 25rem);
+    left: auto;
+    right: -22%;
+    transform: none;
+    mask-image: linear-gradient(to right, transparent, #000 58%);
+  }
+
+  .hero__thesis {
+    max-width: 13ch;
+    font-size: clamp(1.45rem, 6.6vw, 1.9rem);
+  }
+
+  .hero__chips {
+    max-width: 17rem;
+  }
+
+  .hero__chip {
+    font-size: 0.6875rem;
+  }
+}
+
+/* At 375px the role and company together overrun the line and clip mid-word,
+   so the company drops off and the role stands alone. */
+@media (max-width: 26rem) {
+  .hero__meta-org {
+    display: none;
+  }
 }
 
 /* --- Command bar --- */
 
 .hero__bar {
+  position: relative;
+  z-index: 4;
   border-top: 1px solid var(--rule);
-  background: rgba(11, 16, 38, 0.55);
-  backdrop-filter: blur(8px);
+  background: rgba(247, 246, 238, 0.66);
+  backdrop-filter: var(--glass);
 }
 
 .hero__bar-inner {
@@ -204,19 +323,19 @@
   gap: 0.4rem;
   font-family: var(--mono);
   font-size: var(--t-sm);
-  color: var(--paper);
+  color: var(--ink);
   white-space: nowrap;
 }
 
 .hero__cmd-prompt {
-  color: var(--signal);
+  color: var(--moss);
 }
 
 .hero__caret {
   display: inline-block;
   width: 0.5rem;
   height: 1.05em;
-  background: var(--signal);
+  background: var(--moss);
   animation: caret 1.05s steps(1) infinite;
 }
 
@@ -255,7 +374,7 @@
 }
 
 .hero__scroll:hover {
-  color: var(--paper);
+  color: var(--ink);
 }
 
 .hero__scroll svg {

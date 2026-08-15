@@ -5,7 +5,12 @@ import "./preloader.css";
 
 type Props = { onDone: () => void };
 
-/** Boot sequence: the site loads the way a CLI does — a status line, then a handoff. */
+/**
+ * Boot sequence: the site loads the way a CLI does — a status line, then a
+ * handoff. Kept deliberately short: frame-by-frame capture of the reference
+ * showed its hero fully readable at 0.5s, so a long intro reads as a wait,
+ * not as craft.
+ */
 export default function Preloader({ onDone }: Props) {
   const root = useRef<HTMLDivElement>(null);
   const [count, setCount] = useState(0);
@@ -32,27 +37,27 @@ export default function Preloader({ onDone }: Props) {
 
       tl.from(".pre__line", {
         yPercent: 110,
-        duration: 0.9,
-        stagger: 0.06,
+        duration: 0.45,
+        stagger: 0.04,
         ease: "power3.out",
       })
         .to(
           counter,
           {
             v: 100,
-            duration: 2.1,
+            duration: 0.62,
             ease: "power2.inOut",
             onUpdate: () => setCount(Math.round(counter.v)),
           },
           0.1,
         )
-        .to(".pre__bar span", { scaleX: 1, duration: 2.1, ease: "power2.inOut" }, 0.1)
-        .to(".pre__line", { yPercent: -110, duration: 0.6, stagger: 0.04, ease: "power3.in" }, "+=0.15")
+        .to(".pre__bar span", { scaleX: 1, duration: 0.62, ease: "power2.inOut" }, 0.1)
+        .to(".pre__line", { yPercent: -110, duration: 0.35, stagger: 0.03, ease: "power3.in" }, "+=0.02")
         .add(onDone, "-=0.15")
         .to(
           root.current,
-          { clipPath: "inset(0% 0% 100% 0%)", duration: 1, ease: "expo.inOut" },
-          "-=0.35",
+          { clipPath: "inset(0% 0% 100% 0%)", duration: 0.62, ease: "expo.inOut" },
+          "-=0.28",
         );
     },
     { scope: root, dependencies: [] },

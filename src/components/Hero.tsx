@@ -2,10 +2,19 @@ import { useRef, useState } from "react";
 import { gsap, useGSAP, ScrollTrigger, prefersReducedMotion } from "../lib/gsap";
 import { useFitText } from "../lib/useFitText";
 import { scrollToSection } from "../lib/smoothScroll";
-import { profile } from "../data/content";
+import { profile, heroChips } from "../data/content";
 import "./hero.css";
 
 const COMMAND = "npx dxai";
+
+const links = [
+  { label: "dxai", href: "#fanout" },
+  { label: "Impact", href: "#impact" },
+  { label: "Trajectory", href: "#trajectory" },
+  { label: "Work", href: "#work" },
+  { label: "Capabilities", href: "#capabilities" },
+  { label: "Contact", href: "#contact" },
+];
 
 export default function Hero({ ready }: { ready: boolean }) {
   const root = useRef<HTMLElement>(null);
@@ -23,50 +32,67 @@ export default function Hero({ ready }: { ready: boolean }) {
         return;
       }
 
+      /*
+       * The hero assembles rather than appearing: rule, then name, then the
+       * figure resolving out of focus, then each layer of copy, then the marks
+       * and the bar. Everything uses the page's shared vocabulary — masked
+       * lines rise, panels grow, marks pop.
+       */
       const tl = gsap.timeline({ defaults: { ease: "expo.out" } });
 
-      // The name expands into place: the width axis is the load's signature move.
-      tl.from(".hero__name-line", {
-        yPercent: 108,
-        fontVariationSettings: '"wdth" 64, "wght" 700',
-        duration: 1.7,
-        stagger: 0.09,
-      })
-        .fromTo(
-          ".hero__portrait",
-          { clipPath: "inset(100% 0% 0% 0%)", scale: 1.16 },
-          { clipPath: "inset(0% 0% 0% 0%)", scale: 1, duration: 1.5 },
-          0.45,
+      tl.from(".hero__meta", { scaleX: 0, transformOrigin: "0% 50%", duration: 0.6 })
+        .from(".hero__name-line", { yPercent: 106, duration: 0.85, stagger: 0.06 }, 0.08)
+        .from(
+          ".hero__cut",
+          {
+            yPercent: 6,
+            opacity: 0,
+            scale: 1.04,
+            filter: "blur(12px)",
+            duration: 0.95,
+            ease: "power3.out",
+          },
+          0.2,
         )
-        .from(".hero__meta-item", { yPercent: 110, duration: 1, stagger: 0.07 }, 0.35)
-        .from(".hero__thesis-line", { yPercent: 110, duration: 1.1, stagger: 0.08 }, 0.75)
-        .from(".hero__ctas > *", { opacity: 0, y: 22, duration: 0.9, stagger: 0.08 }, 1)
-        .from(".hero__bar", { opacity: 0, y: 24, duration: 0.9 }, 1.05)
+        .from(".hero__meta-item", { yPercent: 110, duration: 0.6, stagger: 0.04 }, 0.25)
+        .from(".hero__navlink", { y: 14, opacity: 0, duration: 0.5, stagger: 0.03 }, 0.38)
+        .from(".hero__thesis-line", { yPercent: 110, duration: 0.7, stagger: 0.05 }, 0.42)
+        .from(
+          '[data-rail="stats"], [data-rail="blurb"]',
+          { scale: 0.5, opacity: 0, transformOrigin: "0% 50%", duration: 0.6, stagger: 0.05 },
+          0.5,
+        )
+        .from(
+          ".hero__chip",
+          { scale: 0.3, opacity: 0, duration: 0.45, ease: "back.out(1.7)", stagger: 0.035 },
+          0.56,
+        )
+        .from(".hero__signoff", { yPercent: 60, opacity: 0, duration: 0.55 }, 0.6)
+        .from(".hero__ctas > *", { opacity: 0, y: 16, duration: 0.5, stagger: 0.05 }, 0.62)
+        .from(".hero__bar", { opacity: 0, y: 18, duration: 0.55 }, 0.66)
         .to(
           { i: 0 },
           {
             i: COMMAND.length,
-            duration: 0.85,
+            duration: 0.6,
             ease: "none",
             onUpdate() {
               const o = this.targets()[0] as { i: number };
               setTyped(COMMAND.slice(0, Math.round(o.i)));
             },
           },
-          1.25,
+          0.75,
         );
 
-      // Type and portrait separate as the section leaves.
-      gsap.to(".hero__portrait", {
-        yPercent: 12,
-        ease: "none",
-        scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true },
-      });
-      gsap.to(".hero__name", {
-        yPercent: -10,
-        ease: "none",
-        scrollTrigger: { trigger: root.current, start: "top top", end: "bottom top", scrub: true },
-      });
+      // Layers separate at different rates as the section leaves.
+      const scrub = { trigger: root.current, start: "top top", end: "bottom top", scrub: true };
+
+      // Measured against the reference: its first scroll steps register roughly
+      // half our frame-to-frame movement. Ours was doing parallax, the card
+      // merge and the section recede at once, which reads as busy rather than
+      // composed, so the parallax travel is halved.
+      gsap.to(".hero__cut", { yPercent: 4, ease: "none", scrollTrigger: scrub });
+      gsap.to(".hero__name", { yPercent: -7, ease: "none", scrollTrigger: scrub });
       ScrollTrigger.refresh();
     },
     { scope: root, dependencies: [ready] },
@@ -75,10 +101,20 @@ export default function Hero({ ready }: { ready: boolean }) {
   return (
     <section className="hero" id="top" ref={root}>
       <div className="hero__shell shell">
+        <img
+          className="hero__cut"
+          src="/img/portrait-cut.webp"
+          alt="Nandha Kumar Hajari"
+          width={1093}
+          height={1150}
+          fetchPriority="high"
+        />
+
         <div className="hero__meta">
           <span className="line-mask">
             <span className="hero__meta-item">
-              {profile.role} — {profile.company}
+              {profile.role}
+              <span className="hero__meta-org"> — {profile.company}</span>
             </span>
           </span>
           <span className="line-mask hero__meta-mid">
@@ -116,22 +152,26 @@ export default function Hero({ ready }: { ready: boolean }) {
             </span>
           </h1>
 
-          <figure className="hero__portrait">
-            <img
-              src="/img/portrait.jpg"
-              alt="Nandha Kumar Hajari"
-              width={900}
-              height={1600}
-              fetchPriority="high"
-            />
-            <figcaption className="hero__portrait-tag">
-              <span>Hyderabad</span>
-              <span>17°23′N 78°29′E</span>
-            </figcaption>
-          </figure>
-        </div>
+          {/* Slots only. The rail's stat and blurb cards start life here and
+              travel out to the rail as the hero scrolls away. */}
+          <div className="hero__slot hero__slot--stats" aria-hidden="true" />
 
-        <div className="hero__body">
+          <nav className="hero__nav" aria-label="Sections">
+            {links.map((l) => (
+              <a
+                key={l.href}
+                className="hero__navlink"
+                href={l.href}
+                onClick={(e) => {
+                  e.preventDefault();
+                  scrollToSection(l.href);
+                }}
+              >
+                {l.label}
+              </a>
+            ))}
+          </nav>
+
           <p className="hero__thesis">
             {profile.thesis.map((line) => (
               <span className="line-mask" key={line}>
@@ -140,6 +180,18 @@ export default function Hero({ ready }: { ready: boolean }) {
             ))}
           </p>
 
+          <ul className="hero__chips" aria-label="Focus areas">
+            {heroChips.map((c) => (
+              <li className="hero__chip" key={c}>
+                <i aria-hidden="true" />
+                {c}
+              </li>
+            ))}
+          </ul>
+        </div>
+
+        <div className="hero__foot">
+          <p className="hero__signoff">{profile.signoff}</p>
           <div className="hero__ctas">
             <button className="btn" onClick={() => scrollToSection("#work")} data-cursor="view">
               Selected work
@@ -150,6 +202,7 @@ export default function Hero({ ready }: { ready: boolean }) {
               <span className="btn__arrow">↗</span>
             </a>
           </div>
+          <div className="hero__slot hero__slot--blurb" aria-hidden="true" />
         </div>
       </div>
 

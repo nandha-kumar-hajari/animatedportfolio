@@ -32,7 +32,7 @@ export default function Capabilities() {
   );
 
   return (
-    <section className="section invert cap" id="capabilities" ref={root}>
+    <section className="section cap" id="capabilities" ref={root}>
       <div className="shell cap__shell">
         <div className="cap__aside">
           <p className="eyebrow">

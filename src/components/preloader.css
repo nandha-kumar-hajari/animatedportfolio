@@ -4,7 +4,7 @@
   z-index: 300;
   display: flex;
   align-items: flex-end;
-  background: var(--midnight);
+  background: var(--cream);
   clip-path: inset(0% 0% 0% 0%);
 }
 
@@ -47,30 +47,29 @@
   font-size: var(--t-xs);
   letter-spacing: 0.16em;
   text-transform: uppercase;
-  color: var(--signal);
+  color: var(--moss);
 }
 
 .pre__count {
   font-family: var(--display);
-  font-variation-settings: "wdth" 78;
   font-weight: 700;
   font-size: clamp(4rem, 16vw, 13rem);
   line-height: 0.8;
   letter-spacing: -0.03em;
-  color: var(--paper);
+  color: var(--ink);
   font-variant-numeric: tabular-nums;
 }
 
 .pre__bar {
   margin-top: clamp(1.5rem, 4vh, 2.5rem);
   height: 1px;
-  background: rgba(242, 238, 228, 0.16);
+  background: rgba(21, 24, 15, 0.14);
 }
 
 .pre__bar span {
   display: block;
   height: 100%;
-  background: var(--signal);
+  background: var(--moss);
   transform: scaleX(0);
   transform-origin: left;
 }

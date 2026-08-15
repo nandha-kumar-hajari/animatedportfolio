@@ -29,7 +29,7 @@ export default function Credentials() {
   );
 
   return (
-    <section className="section cred" ref={root}>
+    <section className="section cred" id="credentials" ref={root}>
       <div className="shell cred__shell">
         <div className="cred__main">
           <p className="eyebrow">

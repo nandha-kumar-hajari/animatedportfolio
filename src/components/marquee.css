@@ -2,9 +2,9 @@
   position: relative;
   overflow: hidden;
   padding-block: clamp(0.9rem, 2vw, 1.4rem);
-  background: var(--signal);
-  color: var(--midnight);
-  border-block: 1px solid var(--midnight);
+  background: var(--mint);
+  color: var(--ink);
+  border-block: 1px solid rgba(21, 24, 15, 0.14);
 }
 
 .marquee__track {
@@ -20,7 +20,6 @@
   padding-right: clamp(1.25rem, 3vw, 2.5rem);
   font-family: var(--display);
   font-weight: 600;
-  font-variation-settings: "wdth" 108;
   font-size: clamp(0.95rem, 1.6vw, 1.35rem);
   letter-spacing: 0.01em;
   text-transform: uppercase;

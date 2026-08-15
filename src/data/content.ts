@@ -16,7 +16,19 @@ export const profile = {
   ],
   intro:
     "Engineering team lead at D3V Technologies, where I took AI-assisted development from ad-hoc experimentation to 95% of all code written company-wide. I design the agent tooling — MCP servers, agent skills, multi-agent workflows — and own delivery for three US clients end to end.",
+  railBlurb:
+    "Building the tooling and standards that let a whole team write production code with agents.",
+  signoff: "The agent engineering lead. That's Nandha.",
 };
+
+/** Claims that hold up on their own, layered into the hero. */
+export const heroChips = [
+  "Agent engineering",
+  "MCP servers",
+  "Team leadership",
+  "Product delivery",
+  "Cross-platform",
+];
 
 /** The fan-out: one command, every agent. dxai's actual target list. */
 export const agents = [
@@ -44,24 +56,28 @@ export const impact = [
     value: 95,
     suffix: "%",
     label: "of code written company-wide with AI assistance",
+    railLabel: "AI-assisted code",
     note: "Up from ad-hoc experimentation, with no quality regressions.",
-  },
-  {
-    value: 60,
-    suffix: "%",
-    label: "faster feature delivery across the team",
-    note: "Measured against pre-transformation delivery cycles.",
   },
   {
     value: 20,
     suffix: "+",
     label: "engineers working inside the workflows I designed",
+    railLabel: "Engineers led",
     note: "Review standards, usage guidelines, shared agent config.",
+  },
+  {
+    value: 60,
+    suffix: "%",
+    label: "faster feature delivery across the team",
+    railLabel: "Faster delivery",
+    note: "Measured against pre-transformation delivery cycles.",
   },
   {
     value: 100,
     suffix: "%",
     label: "on-time delivery across 3 concurrent US clients",
+    railLabel: "On time",
     note: "Requirements and SOW through QA and release.",
   },
 ];

@@ -12,14 +12,59 @@ html {
 
 body {
   margin: 0;
-  background: var(--midnight);
-  color: var(--paper);
+  background: var(--cream);
+  color: var(--ink);
   font-family: var(--body);
   font-size: var(--t-md);
   line-height: 1.55;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
   overflow-x: hidden;
+}
+
+/*
+ * Two fixed layers behind every section: large out-of-focus colour fields, and
+ * a fine grain over the top. Without something to blur, backdrop-filter on the
+ * cards produces nothing and the page reads as flat paint.
+ */
+body::before {
+  content: "";
+  position: fixed;
+  inset: -20vh -10vw;
+  z-index: -2;
+  background:
+    radial-gradient(38vw 38vw at 12% 18%, rgba(165, 220, 182, 0.34), transparent 70%),
+    radial-gradient(46vw 40vw at 88% 8%, rgba(205, 234, 214, 0.36), transparent 72%),
+    radial-gradient(40vw 44vw at 76% 72%, rgba(47, 122, 85, 0.08), transparent 70%),
+    radial-gradient(34vw 34vw at 22% 88%, rgba(236, 231, 208, 0.6), transparent 72%);
+  filter: blur(60px);
+  pointer-events: none;
+  /* Promote to its own layer: without this the 60px blur is re-rasterised on
+     every scroll frame, which measured as a third of our frame budget. */
+  transform: translateZ(0);
+  will-change: transform;
+}
+
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  opacity: 0.22;
+  transform: translateZ(0);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)' opacity='0.32'/%3E%3C/svg%3E");
+  pointer-events: none;
+}
+
+/* Sections sit on the shared ground rather than painting over it. The dark
+   band needs the extra specificity or the reset above wins on source order and
+   leaves its light text on the light ground. */
+.section {
+  background: transparent;
+}
+
+.section.dark {
+  background: var(--ink);
 }
 
 body.is-locked {
@@ -63,14 +108,14 @@ button {
 }
 
 ::selection {
-  background: var(--signal);
-  color: var(--paper);
+  background: var(--mint);
+  color: var(--ink);
 }
 
 :focus-visible {
-  outline: 2px solid var(--signal);
-  outline-offset: 4px;
-  border-radius: 2px;
+  outline: 2px solid var(--moss);
+  outline-offset: 3px;
+  border-radius: 3px;
 }
 
 .sr-only {
@@ -91,12 +136,13 @@ button {
   left: 0.75rem;
   z-index: 200;
   padding: 0.6rem 1rem;
-  background: var(--signal);
-  color: var(--paper);
+  background: var(--mint);
+  color: var(--ink);
   font-family: var(--mono);
   font-size: var(--t-xs);
   letter-spacing: 0.08em;
   text-transform: uppercase;
+  border-radius: var(--radius-sm);
   transform: translateY(-160%);
   transition: transform 0.25s var(--ease-out);
 }
@@ -110,7 +156,6 @@ button {
 .section {
   position: relative;
   padding: var(--section-y) 0;
-  background: var(--bg);
   color: var(--fg);
 }
 
@@ -118,7 +163,20 @@ button {
   width: 100%;
   max-width: var(--maxw);
   margin-inline: auto;
-  padding-inline: var(--gut);
+  padding-left: calc(var(--gut) + var(--rail-offset));
+  padding-right: var(--gut);
+}
+
+/* Sections make room for the fixed rail; the hero spans the full width. */
+@media (min-width: 68rem) {
+  :root {
+    --rail-offset: calc(var(--rail-w) + 2.25rem);
+  }
+
+  .hero .shell,
+  .hero__bar-inner {
+    padding-left: var(--gut);
+  }
 }
 
 .rule {
@@ -130,14 +188,22 @@ button {
 
 /* Schematic label: index tick + text, the site's structural device */
 .eyebrow {
-  display: flex;
+  display: inline-flex;
   align-items: center;
-  gap: 0.7rem;
+  gap: 0.55rem;
+  padding: 0.4rem 0.75rem 0.4rem 0.6rem;
+  background: var(--mint-soft);
+  border-radius: 2rem;
   font-family: var(--mono);
   font-size: var(--t-micro);
-  letter-spacing: 0.22em;
+  letter-spacing: 0.18em;
   text-transform: uppercase;
-  color: var(--muted);
+  color: var(--ink);
+}
+
+.dark .eyebrow {
+  background: rgba(165, 220, 182, 0.16);
+  color: var(--cream);
 }
 
 .eyebrow::before {
@@ -145,13 +211,16 @@ button {
   width: 0.4rem;
   height: 0.4rem;
   flex: none;
-  background: var(--signal);
-  transform: rotate(45deg);
+  background: var(--moss);
+  border-radius: 50%;
+}
+
+.dark .eyebrow::before {
+  background: var(--mint);
 }
 
 .eyebrow-num {
-  color: var(--fg);
-  opacity: 0.5;
+  opacity: 0.55;
 }
 
 .section-head {
@@ -172,22 +241,34 @@ button {
   font-family: var(--display);
   font-size: var(--t-xxl);
   font-weight: 700;
-  font-variation-settings: "wdth" 112;
-  line-height: 0.92;
-  letter-spacing: -0.025em;
-  text-transform: uppercase;
-  margin-top: 1.25rem;
+  line-height: 0.94;
+  letter-spacing: -0.03em;
+  margin-top: 1.15rem;
 }
 
 .section-title em {
   font-style: normal;
-  color: var(--signal);
+  color: var(--moss);
+}
+
+.dark .section-title em {
+  color: var(--mint);
 }
 
 .section-lede {
   max-width: 46ch;
   color: var(--muted);
   font-size: var(--t-md);
+}
+
+/* ---------- Surfaces ---------- */
+
+.card {
+  background: var(--surface);
+  border: var(--card-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: var(--glass);
 }
 
 /* ---------- Reveal primitives (GSAP hooks) ---------- */
@@ -204,22 +285,24 @@ button {
 /* ---------- Buttons ---------- */
 
 .btn {
-  --btn-bg: var(--signal);
-  --btn-fg: var(--paper);
+  --btn-bg: var(--mint);
+  --btn-fg: var(--ink);
   position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.75rem;
-  padding: 1rem 1.6rem;
+  padding: 0.95rem 1.5rem;
   overflow: hidden;
   background: var(--btn-bg);
   color: var(--btn-fg);
+  border-radius: 2rem;
   font-family: var(--mono);
   font-size: var(--t-xs);
-  letter-spacing: 0.14em;
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   cursor: pointer;
   isolation: isolate;
+  box-shadow: var(--shadow-sm);
 }
 
 .btn::after {
@@ -227,7 +310,7 @@ button {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: var(--fg);
+  background: var(--ink);
   transform: translateY(101%);
   transition: transform 0.45s var(--ease-out);
 }
@@ -239,13 +322,22 @@ button {
 
 .btn:hover,
 .btn:focus-visible {
-  color: var(--bg);
+  color: var(--cream);
 }
 
 .btn--ghost {
   --btn-bg: transparent;
   --btn-fg: var(--fg);
   border: 1px solid var(--rule-strong);
+  box-shadow: none;
+}
+
+.dark .btn--ghost:hover {
+  color: var(--ink);
+}
+
+.dark .btn--ghost::after {
+  background: var(--mint);
 }
 
 .btn__arrow {
@@ -256,7 +348,7 @@ button {
   transform: translateX(0.25rem);
 }
 
-/* Inline link with schematic underline */
+/* Inline link with a swiping underline */
 .link-u {
   position: relative;
   display: inline-block;

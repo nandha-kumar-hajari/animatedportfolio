@@ -1,23 +1,6 @@
 .traj {
-  position: relative;
-  background: var(--midnight);
-  color: var(--paper);
-  overflow: hidden;
-}
-
-.traj__pin {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  gap: clamp(1.5rem, 4vh, 3rem);
-  padding-block: clamp(4rem, 10vh, 7rem);
-}
-
-@media (min-width: 62rem) {
-  .traj__pin {
-    height: 100svh;
-    padding-block: clamp(5rem, 12vh, 8rem) clamp(2rem, 5vh, 3rem);
-  }
+  background: linear-gradient(to bottom, rgba(21, 24, 15, 0.03), transparent 30%);
+  border-top: 1px solid var(--rule);
 }
 
 .traj__head {
@@ -26,36 +9,48 @@
   justify-content: space-between;
   gap: 1.5rem;
   flex-wrap: wrap;
+  padding-bottom: clamp(2rem, 5vw, 3.5rem);
 }
 
 .traj__title {
   max-width: 16ch;
-  margin-top: 0.9rem;
+  margin-top: 1.15rem;
   font-family: var(--display);
   font-weight: 700;
-  font-variation-settings: "wdth" 110;
   font-size: clamp(1.75rem, 3.4vw, 3.25rem);
-  line-height: 0.94;
+  line-height: 0.96;
   letter-spacing: -0.03em;
-  text-transform: uppercase;
 }
 
 .traj__title em {
   font-style: normal;
-  color: transparent;
-  -webkit-text-stroke: 1px var(--signal);
+  color: var(--moss);
 }
 
 /* Year reel */
 .traj__year {
   display: flex;
+  flex-direction: column;
+  align-items: flex-end;
+  gap: 0.35rem;
+}
+
+.traj__year-tick {
+  font-family: var(--mono);
+  font-size: var(--t-micro);
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.traj__year-reels {
+  display: flex;
   font-family: var(--display);
   font-weight: 700;
-  font-variation-settings: "wdth" 84;
-  font-size: clamp(2.75rem, 6vw, 5.5rem);
+  font-size: clamp(2.5rem, 5vw, 4.5rem);
   line-height: 1;
   letter-spacing: -0.04em;
-  color: var(--signal);
+  color: var(--moss);
   font-variant-numeric: tabular-nums;
 }
 
@@ -76,55 +71,70 @@
   line-height: 1;
 }
 
-/* Track */
-.traj__viewport {
-  overflow: hidden;
-}
-
-.traj__track {
-  display: flex;
-  gap: clamp(1rem, 2.5vw, 2.5rem);
-  padding-inline: var(--gut);
-  width: max-content;
-}
-
-@media (max-width: 61.99rem) {
-  .traj__track {
-    flex-direction: column;
-    width: 100%;
-    gap: 1rem;
-  }
-}
-
-.traj__panel {
+/* Zigzag list */
+.traj__row {
+  position: relative;
   display: flex;
   flex-direction: column;
-  gap: 0.85rem;
-  width: min(86vw, 34rem);
-  padding: clamp(1.5rem, 2.5vw, 2.25rem);
-  background: var(--midnight-2);
-  border: 1px solid var(--rule);
-  border-top: 2px solid var(--rule-strong);
-  opacity: 0.55;
-  transition:
-    opacity 0.5s var(--ease-out),
-    border-color 0.5s var(--ease-out),
-    transform 0.5s var(--ease-out);
 }
 
-.traj__panel.is-active {
-  opacity: 1;
-  border-top-color: var(--signal);
-}
-
-@media (max-width: 61.99rem) {
-  .traj__panel {
+@media (min-width: 62rem) {
+  .traj__row {
+    align-items: flex-start;
     width: 100%;
-    opacity: 1;
+  }
+
+  .traj__row.is-right {
+    align-items: flex-end;
   }
 }
 
-.traj__panel-top {
+.traj__card {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
+  width: 100%;
+  padding: clamp(1.35rem, 2.4vw, 2rem);
+  overflow: hidden;
+  background: var(--surface);
+  border: var(--card-border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow-md);
+  backdrop-filter: var(--glass);
+  will-change: filter, opacity;
+  transition:
+    border-color 0.5s var(--ease-out),
+    box-shadow 0.5s var(--ease-out);
+}
+
+@media (min-width: 62rem) {
+  .traj__card {
+    width: min(52%, 34rem);
+  }
+}
+
+.traj__card.is-active {
+  border-color: rgba(47, 122, 85, 0.35);
+  box-shadow: var(--shadow-lg);
+}
+
+/* Oversized year sitting behind the card content */
+.traj__ghost {
+  position: absolute;
+  top: -0.1em;
+  right: 0.25em;
+  font-family: var(--display);
+  font-weight: 700;
+  font-size: clamp(3.75rem, 6.5vw, 5.75rem);
+  line-height: 1;
+  letter-spacing: -0.05em;
+  color: var(--mint);
+  opacity: 0.85;
+  pointer-events: none;
+}
+
+.traj__card-top {
   display: flex;
   align-items: baseline;
   justify-content: space-between;
@@ -138,33 +148,34 @@
   color: var(--muted);
 }
 
-.traj__panel-year {
-  color: var(--signal);
+.traj__card-year {
+  color: var(--moss);
 }
 
 .traj__headline {
+  position: relative;
+  max-width: 20ch;
   font-family: var(--display);
   font-weight: 600;
-  font-variation-settings: "wdth" 104;
-  font-size: clamp(1.5rem, 2.6vw, 2.1rem);
-  line-height: 1.02;
+  font-size: clamp(1.4rem, 2.4vw, 2rem);
+  line-height: 1.04;
   letter-spacing: -0.02em;
 }
 
 .traj__role {
   font-family: var(--mono);
   font-size: var(--t-xs);
-  color: var(--paper);
+  color: var(--ink);
 }
 
 .traj__role span {
-  color: var(--signal);
+  color: var(--moss);
   padding-inline: 0.25rem;
 }
 
 .traj__body {
   font-size: 0.875rem;
-  line-height: 1.6;
+  line-height: 1.7;
   color: var(--muted);
 }
 
@@ -172,86 +183,70 @@
   display: flex;
   flex-wrap: wrap;
   gap: 0.4rem;
-  margin-top: auto;
-  padding-top: 0.75rem;
+  padding-top: 0.35rem;
 }
 
 .traj__tags li {
-  padding: 0.3rem 0.6rem;
-  border: 1px solid var(--rule);
+  padding: 0.32rem 0.65rem;
+  background: var(--mint-soft);
+  border-radius: 2rem;
   font-family: var(--mono);
   font-size: 0.625rem;
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--paper);
+  color: var(--ink);
 }
 
-/* Rail */
-.traj__rail {
-  display: none;
-  gap: 2rem;
-  padding-top: 1.25rem;
-  border-top: 1px solid var(--rule);
-  font-family: var(--mono);
-  font-size: var(--t-micro);
-  letter-spacing: 0.16em;
-  color: var(--muted);
+/* Wire between cards */
+.traj__link {
+  position: relative;
+  width: 100%;
+  align-self: stretch;
 }
 
-@media (min-width: 62rem) {
-  .traj__rail {
-    display: flex;
-  }
+.traj__wire {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
 }
 
-.traj__tick {
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  transition: color 0.4s ease;
+/* No non-scaling-stroke here: it makes dash lengths resolve in screen units
+   while getTotalLength() reports viewBox units, so the draw-on stops short and
+   the wire reads as broken. */
+.traj__wire-path {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1;
+  opacity: 0.55;
 }
 
-.traj__tick i {
-  width: 0.4rem;
-  height: 0.4rem;
-  background: currentColor;
-  transform: rotate(45deg);
-  transition: background 0.4s ease;
+.traj__node {
+  position: absolute;
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 50%;
+  border: 1px solid var(--ink);
+  transform: translate(-50%, -50%);
 }
 
-.traj__tick.is-on {
-  color: var(--paper);
+.traj__node--from {
+  top: 0;
+  left: 26%;
+  background: var(--moss);
+  border-color: var(--moss);
 }
 
-.traj__tick.is-on i {
-  background: var(--signal);
+.traj__node--to {
+  top: 100%;
+  left: 74%;
+  background: var(--cream-2);
 }
 
-/* Without motion there is no horizontal scrub to reveal panels 3 and 4,
-   so the track becomes a plain wrapped grid. Must stay last in the file to
-   win over the min-width rules above. */
-@media (prefers-reduced-motion: reduce) {
-  .traj__pin {
-    height: auto;
-  }
+.traj__link:not(.to-right) .traj__node--from {
+  left: 74%;
+}
 
-  .traj__viewport {
-    overflow: visible;
-  }
-
-  .traj__track {
-    flex-wrap: wrap;
-    width: 100%;
-  }
-
-  .traj__panel {
-    flex: 1 1 26rem;
-    width: auto;
-    opacity: 1;
-  }
-
-  .traj__rail,
-  .traj__year {
-    display: none;
-  }
+.traj__link:not(.to-right) .traj__node--to {
+  left: 26%;
 }

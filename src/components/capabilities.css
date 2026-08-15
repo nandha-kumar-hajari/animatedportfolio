@@ -40,14 +40,13 @@
   font-family: var(--mono);
   font-size: var(--t-micro);
   letter-spacing: 0.16em;
-  color: var(--signal);
+  color: var(--moss);
   padding-top: 0.45rem;
 }
 
 .cap__k {
   font-family: var(--display);
   font-weight: 600;
-  font-variation-settings: "wdth" 106;
   font-size: clamp(1.35rem, 2.6vw, 2rem);
   line-height: 1.05;
   letter-spacing: -0.025em;
@@ -116,7 +115,7 @@
 }
 
 .cap__group li:hover {
-  background: var(--midnight);
-  border-color: var(--midnight);
-  color: var(--paper);
+  background: var(--ink);
+  border-color: var(--ink);
+  color: var(--cream);
 }
