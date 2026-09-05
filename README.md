@@ -7,15 +7,21 @@ GSAP (ScrollTrigger, SplitText) and Lenis smooth scrolling. No UI framework, no 
 
 ```bash
 npm install
-npm run dev
+npm run dev      # Vite prints the URL; the agent preview config pins port 5188
 ```
 
-Dev server: http://localhost:5188
-
 ```bash
+npm run lint     # oxlint
 npm run build    # typecheck + production build into dist/
 npm run preview  # serve the built site
 ```
+
+## Two directions
+
+The shipped design lives in `src/`. A second direction, **The Layer**, is being built beside
+it in `src/v2/` and renders at `/?v=2` — [`src/main.tsx`](src/main.tsx) reads the flag and
+picks one. Neither can break the other, and both read the same data, so a copy change lands
+in both at once.
 
 ## Where the content lives
 
@@ -23,7 +29,7 @@ All copy, projects, timeline entries, stats and links are in
 [`src/data/content.ts`](src/data/content.ts). Editing that file is enough to update the
 site — no component changes needed. Images and the résumé download live in `public/`.
 
-## Structure
+## Structure — shipped direction (`src/`)
 
 | Section | Component | Notes |
 | --- | --- | --- |
@@ -44,6 +50,29 @@ there), while below 68rem the fixed top bar and its sheet take over. Sections le
 for the rail through the `--rail-offset` token rather than a wrapper, so their backgrounds
 still run edge to edge behind it.
 
+## Structure — The Layer (`src/v2/`, at `/?v=2`)
+
+Every row is split into two registers: human language on the left (paper, intent,
+consequences), machine language on the right (ink, configs, agent output). The page is the
+seam between them.
+
+| Element | Component | Notes |
+| --- | --- | --- |
+| Seam | `Seam` | The hairline between registers, with a cursor scrubbing down it on scroll |
+| Masthead | `Masthead` | Deliberately quiet — the name is a caption, not a mural |
+| Thesis | `rows/LeadRow` | One typed line of intent on the left; the seven agent config files it becomes on the right |
+| Adoption | `rows/AdoptionRow` | Quarterly bar chart of the rollout, counter tied to it |
+| Dialect | `rows/DialectRow` | Pick an agent, read the exact file dxai writes for it |
+| Trajectory | `rows/TrajectoryRow` | The one numbered list — the order is the argument |
+| Selected work | `rows/WorkRow` | Problem on the left, what shipped on the right |
+| What I own | `rows/OwnRow` | A set, not a sequence |
+| Contact | `rows/ContactRow` | Human ask on the left, machine-readable endpoints on the right |
+
+Its palette, type and spacing are scoped to `.v2` at the top of
+[`src/v2/layer.css`](src/v2/layer.css) — separate from the v1 tokens on purpose. Display and
+code are mono (Martian Mono, JetBrains Mono); Instrument Sans carries the human column. All
+four families are requested in `index.html`.
+
 ## Images
 
 `public/img/portrait-cut.webp` is the hero figure with its background removed — generated
@@ -51,7 +80,7 @@ from the original photo with macOS Vision (`VNGenerateForegroundInstanceMaskRequ
 cropped to the subject, then encoded to WebP (93 KB, down from 1.6 MB as PNG). To swap the
 photo, run the same two steps and keep the file name.
 
-Design tokens (palette, type scale, spacing) are in
+Design tokens for the shipped direction (palette, type scale, spacing) are in
 [`src/styles/tokens.css`](src/styles/tokens.css). The `.invert` class flips any section to
 the paper palette; the nav detects those sections and swaps its own contrast.
 
